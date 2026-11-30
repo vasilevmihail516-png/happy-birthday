@@ -62,8 +62,8 @@
 <div class="puzzle-steps" id="puzzleSteps"></div>
 <form id="answerForm" class="answer-form"><input id="answerInput" autocomplete="off" placeholder="Твой ответ..." aria-label="Ответ на загадку"><button class="round-submit" type="submit" aria-label="Проверить ответ">→</button></form><div id="feedback" class="feedback" aria-live="polite"></div><div id="reward" class="reward hidden"></div>
 <div id="finalCodeGate" class="hidden" aria-live="polite">
-  <h3>Последнее слово — не на этом сайте.</h3>
-  <p class="puzzle-question">Когда пройдёшь все двенадцать этапов, попроси у Михаила секретный код. Он скажет его лично — и только тогда откроется последнее послание.</p>
+  <h3>Ну тут как получится</h3>
+  <p class="puzzle-question">Тут может быть что то важное, или нет, просто если наступит время, ты сама все поймешь</p>
   <form id="finalCodeForm" class="answer-form">
     <input id="finalCodeInput" autocomplete="off" placeholder="Секретный код..." aria-label="Секретный код">
     <button class="round-submit" type="submit" aria-label="Открыть послание">→</button>
@@ -76,12 +76,14 @@
 
 
 <section class="archive-section section hidden" id="secret-block">
-  <div class="archive-qr-card">
-    <div class="archive-qr-kicker">ONE MORE LITTLE SECRET</div>
+  <div class="archive-message-card">
+    <div class="archive-message-kicker">ONE MORE LITTLE SECRET</div>
     <h2>Тут есть <em>ещё кое-что.</em></h2>
-    <p class="archive-qr-caption">Наведи камеру и загляни туда, где продолжается история.</p>
-    <div class="archive-qr-wrap"><img class="archive-qr" src="assets/telegram-qr.jpg" alt="QR-код для перехода в Telegram-группу"></div>
-    <div class="archive-qr-foot">TELEGRAM · PRIVATE CORNER ✦</div>
+    <p class="archive-message-caption">Ты добралась до этого места. Здесь оставлено кое-что личное — только для тебя.</p>
+    <div class="archive-message-paper" id="secretMessage" aria-label="Тайное послание">
+      Присмотрись к открытке повнимательнее. Не каждое послание предназначено для обычного света, и не всё написанное можно увидеть с первого взгляда. Иногда, чтобы прочитать самое интересное, нужно взглянуть на привычные вещи под другим светом. ✦
+    </div>
+    <div class="archive-message-foot">A LITTLE SECRET · JUST FOR YOU ✦</div>
   </div>
 </section>
 
