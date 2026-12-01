@@ -50,7 +50,7 @@ const SITE = {
       title:"Глава 06 — Коронная фразочка, милая",
       question:"Ну, мы любим так говорить, это изи",
       steps:[],
-      answers:["02.06.2026"], type:"text",
+      answers:["тимоято"], type:"tiles", tiles:["Т","И","М","О","Я","Т","О"], tileAnswer:"ТИМОЯТО",
       success:"Ти моя то"
     },
     {
