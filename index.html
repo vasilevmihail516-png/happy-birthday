@@ -6,7 +6,7 @@
 <title>A little world made just for you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5.14">
+<link rel="stylesheet" href="style.css?v=6.0">
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="seasonal-layer" id="seasonalLayer" aria-hidden="true"></div>
@@ -55,24 +55,24 @@
 <section class="intro section narrow"><div class="section-kicker">A NOTE FOR YOU</div><h2>Здесь кое-что<br><em>для тебя.</em></h2><p>Тут есть двенадцать этапов. Не торопись — просто исследуй всё в своём темпе.</p></section>
 
 <section class="feature-section section" id="lock">
-<div class="section-heading"><div><div class="section-kicker">01 — THE LOCK</div><h2>У каждого секрета<br>есть <em>свой ключ.</em></h2></div><p>Десять испытаний: наблюдательность, логика, поиск подсказок и исследование самого сайта.</p></div>
+<div class="section-heading"><div><div class="section-kicker">01 — THE LOCK</div><h2>У каждого секрета<br>есть <em>свой ключ.</em></h2></div><p>Двенадцать испытаний: наблюдательность, логика, поиск подсказок и исследование самого сайта.</p></div>
 <div class="lock-panel">
-<div class="lock-visual"><div class="lock-ring">✧</div><div class="lock-label">CLASSIFIED / FOR RITA ONLY</div><div class="lock-progress"><span id="progressFill"></span></div><div class="progress-caption"><span id="progressText">0 / 10 ОТКРЫТО</span><span>THE RITA PROTOCOL</span></div></div>
+<div class="lock-visual"><div class="lock-ring">✧</div><div class="lock-label">CLASSIFIED / FOR RITA ONLY</div><div class="lock-progress"><span id="progressFill"></span></div><div class="progress-caption"><span id="progressText">0 / 12 ОТКРЫТО</span><span>THE RITA PROTOCOL</span></div></div>
 <div class="puzzle-area"><div class="puzzle-top"><span id="levelLabel">LEVEL 01</span><span class="tiny-status">● ENCRYPTED</span></div><h3 id="puzzleTitle">Загружаем загадку…</h3><p id="puzzleQuestion" class="puzzle-question"></p>
 <div class="puzzle-steps" id="puzzleSteps"></div>
 <form id="answerForm" class="answer-form"><input id="answerInput" autocomplete="off" placeholder="Твой ответ..." aria-label="Ответ на загадку"><button class="round-submit" type="submit" aria-label="Проверить ответ">→</button></form><div id="feedback" class="feedback" aria-live="polite"></div><div id="reward" class="reward hidden"></div>
 <div id="finalCodeGate" class="hidden" aria-live="polite">
-  <h3>Ну тут как получится</h3>
-  <p class="puzzle-question">Тут может быть что то важное, или нет, просто если наступит время, ты сама все поймешь</p>
+  <h3>Последнее слово — не на этом сайте.</h3>
+  <p class="puzzle-question">Когда пройдёшь все двенадцать этапов, попроси у Михаила секретный код. Он скажет его лично — и только тогда откроется последнее послание.</p>
+  <p class="final-code-note">Введи сюда код, который Михаил скажет тебе лично.</p>
   <form id="finalCodeForm" class="answer-form">
-    <input id="finalCodeInput" autocomplete="off" placeholder="Секретный код..." aria-label="Секретный код">
+    <input id="finalCodeInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Секретный код..." aria-label="Секретный код">
     <button class="round-submit" type="submit" aria-label="Открыть послание">→</button>
   </form>
   <div id="finalCodeFeedback" class="feedback" aria-live="polite"></div>
 </div>
 </div>
-<!---</div><p class="fine-print">Прогресс сохраняется в этом браузере. Это игровой секрет, а не защищённое серверное хранилище. <button class="text-reset" id="resetProgress" type="button">Сбросить прохождение для теста</button></p>
-  --> </section>
+</section>
 
 
 <section class="archive-section section hidden" id="secret-block">
@@ -87,12 +87,12 @@
   </div>
 </section>
 
-<section class="open-section section" id="open-when"><div class="section-heading"><div><div class="section-kicker">02 — OPEN WHEN</div><h2>Открой, <em>когда…</em></h2></div><p>Небольшие письма на разные случаи. Выбирай то, которое подходит именно сейчас.</p></div><div class="letter-grid" id="letterGrid"></div><div class="letter-view hidden" id="letterView"><button class="close-letter" id="closeLetter">×</button><div class="section-kicker">A LITTLE LETTER</div><h3 id="letterTitle"></h3><p id="letterBody"></p><div class="letter-sign">бережно сохранено для тебя ✦</div></div></section>
+<section class="open-section section" id="open-when"><div class="section-heading"><div><div class="section-kicker">02 — OPEN WHEN</div><h2>Открой, <em>когда…</em></h2></div><p>Небольшие письма на разные случаи. Выбирай то, которое подходит именно сейчас.</p></div><div class="letter-grid" id="letterGrid"></div></section>
 
 <section class="random-section section" id="random"><div class="random-orb"><span>✦</span></div><div class="section-kicker">03 — A RANDOM LITTLE THING</div><h2>На случай, если<br>тебе нужно <em>что-то хорошее.</em></h2><p id="compliment" class="compliment">Нажми на кнопку. Здесь есть кое-что приятное.</p><p class="random-note">Иногда достаточно заметить <span class="lock-secret-word">свет</span> среди обычных вещей.</p><button class="primary-button" id="randomButton">Мне нужно что-то хорошее <span>✧</span></button><div class="random-count" id="randomCount">A LITTLE REMINDER · 00</div></section>
 
 <section class="music-section section" id="music"><div class="section-heading"><div><div class="section-kicker">04 — SOUNDTRACK</div><h2>Немного <em>музыки.</em></h2></div><p>Небольшая музыкальная пауза — включай, когда захочется.</p></div>
-<div class="music-player"><div class="music-disc"><span>♫</span></div><div class="music-info"><div class="section-kicker">YOUR LITTLE SOUNDTRACK</div><h3 id="trackName">Picca Fary</h3><p id="trackStatus">Твой трек · готов к воспроизведению</p><div class="track-progress"><span id="trackProgress"></span></div><div class="track-times"><span id="currentTime">00:00</span><span id="duration">00:00</span></div></div><div class="music-controls"><button id="rewindTrack" class="music-control" title="С начала">↺</button><button id="playTrack" class="music-control play" title="Воспроизвести">▶</button><button id="stopTrack" class="music-control" title="Остановить">■</button></div></div><audio id="audioPlayer" src="assets/music/picca-fary.mp3" preload="auto" autoplay></audio>
+<div class="music-player"><div class="music-disc"><span>♫</span></div><div class="music-info"><div class="section-kicker">YOUR LITTLE SOUNDTRACK</div><h3>Picca Fary</h3><p id="trackStatus">Твой трек · готов к воспроизведению</p><div class="track-progress"><span id="trackProgress"></span></div><div class="track-times"><span id="currentTime">00:00</span><span id="duration">00:00</span></div></div><div class="music-controls"><button id="rewindTrack" class="music-control" title="С начала">↺</button><button id="playTrack" class="music-control play" title="Воспроизвести">▶</button><button id="stopTrack" class="music-control" title="Остановить">■</button></div></div><audio id="audioPlayer" src="assets/music/picca-fary.mp3" preload="auto" autoplay></audio>
 </section>
 
 <section class="birthday-section section" id="birthday"><div class="section-kicker">05 — THE DAY</div><div class="birthday-card" id="birthdayCard"><div class="birthday-star">✦</div><div class="birthday-copy"><div class="section-kicker">10 DECEMBER</div><h2>Today is<br><em>your day.</em></h2><p id="birthdayMessage">10 декабря здесь будет твоё поздравление. А самое главное, что в него вложено, — <span class="lock-secret-word">забота</span>.</p><div class="birthday-age" id="birthdayAge">A DATE TO REMEMBER</div><button class="preview-birthday" id="previewBirthday" type="button">Посмотреть поздравление ↗</button></div></div></section>
@@ -116,6 +116,16 @@
 <p>С днём рождения! Пусть впереди будет много счастливых моментов, которыми ты будешь по-настоящему довольна.</p>
 <p>И да, сегодня можешь победить во всём. Сегодня тебе разрешается. ❤️</p>
 </div><div class="birthday-modal-age" id="modalAge"></div><button class="primary-button" id="enterGift">Открыть подарок <span>↗</span></button></div></div>
+<div class="code-hint-overlay hidden" id="codeHintModal" role="dialog" aria-modal="true" aria-labelledby="codeHintTitle">
+  <div class="code-hint-dialog">
+    <button class="code-hint-close" id="closeCodeHint" type="button" aria-label="Закрыть подсказку">×</button>
+    <div class="code-hint-kicker">НЕ ТОТ КЛЮЧ</div>
+    <h2 id="codeHintTitle">Этот код не подходит сюда.</h2>
+    <p>Это всё ещё шифр, который нужно расшифровать. Попробуй другую раскладку клавиатуры.</p>
+    <p class="code-hint-extra">Дополнительная информация — в открытке.</p>
+    <button class="primary-button code-hint-ok" id="confirmCodeHint" type="button">Понятно</button>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
-<script src="theme.js?v=5.14"></script><script src="stats-data.js?v=5.13"></script><script src="script.js?v=5.14"></script>
+<script src="theme.js?v=6.0"></script><script src="stats-data.js?v=6.0"></script><script src="script.js?v=6.0"></script>
 </body></html>

@@ -1,11 +1,11 @@
 /*
- FOR RITA — настройки и весь персональный контент сайта.
- Чтобы добавить свои фото и видео, смотри массив memories ниже.
+ FOR RITA — настройки и персональный контент сайта.
+ Сайт работает как статический проект без сервера и базы данных.
 */
 const SITE = {
-  // Укажи год рождения Риты для автоматического возраста: "YYYY-12-10".
-  birthDate: 2009-10-12,
-  // Замени значение на фразу, которую лично скажешь Рите после десятого этапа.
+  // Дата рождения Риты используется для отображения возраста в праздничном блоке.
+  birthDate: "2009-12-10",
+  // Секретная фраза, которую Михаил сообщает Рите лично после двенадцатого этапа.
   finalCode: "НЕЛЬЗЯРИТЕ",
 
   // THE LOCK — двенадцать разноплановых испытаний.
@@ -27,7 +27,7 @@ const SITE = {
     },
     {
       title:"Глава 03 — УЛЬТРАХАРД",
-      question:"33-22-16-2-16-11-5-16-18-16-8-21",
+      question:"33-20-16-2-16-11-5-16-18-16-8-21",
       steps:[],
       answers:["Я ТОБОЙ ДОРОЖУ"], type:"text",
       success:"ТЁПЛАЯ ЗАПИСЬ ВОССТАНОВЛЕНА. Теперь это слово хранит чуть больше смысла, чем раньше."
@@ -164,6 +164,7 @@ const norm=s=>s.trim().toLocaleLowerCase("ru-RU").replaceAll("ё","е").replace(
 const STORE="for-rita-progress-v6";
 const previousProgress=Number(safeStorage.getItem("for-rita-progress-v5") ?? safeStorage.getItem("for-rita-progress-v4") ?? 0);
 let progress=Number(safeStorage.getItem(STORE) ?? previousProgress);
+if(!Number.isFinite(progress) || progress<0) progress=0;
 let usedCompliments=[];
 let letterCycles={};
 try { letterCycles=JSON.parse(safeStorage.getItem("for-rita-letter-cycles-v1") || "{}"); }
@@ -176,7 +177,7 @@ function saveExploration(){ safeStorage.setItem(`${STORE}-exploration`,JSON.stri
 
 // Последние четыре этапа требуют исследовать сам сайт и применить логику.
 SITE.puzzles.push(
- {title:"Глава 09 — Случайности не случайны",question:"Иногда нужная деталь появляется только после нескольких попыток. Исследуй место, где сайт каждый раз выбирает для тебя что-то хорошее.",answers:["Свет"],success:"СЛУЧАЙНОСТЬ ОКАЗАЛАСЬ НЕ СОВСЕМ СЛУЧАЙНОЙ.  SECRET BLOCK ОТКРЫТ.",interaction:"random",type:"explore",exploreText:"Внимательно прочитай короткие фразы в этом разделе. Одна деталь оформлена иначе, чем остальные. Найди её и запомни слово."},
+ {title:"Глава 09 — Случайности не случайны",question:"Иногда нужная деталь появляется только после нескольких попыток. Исследуй место, где сайт каждый раз выбирает для тебя что-то хорошее.",answers:["Свет"],success:"СЛУЧАЙНОСТЬ ОКАЗАЛАСЬ НЕ СОВСЕМ СЛУЧАЙНОЙ. Впереди ещё три этапа.",interaction:"random",type:"explore",exploreText:"Внимательно прочитай короткие фразы в этом разделе. Одна деталь оформлена иначе, чем остальные. Найди её и запомни слово."},
  {title:"Глава 10 — Письмо между строк",question:"Одна из записок в этом мире хранит слово, обозначающее то, что исчезает, как только произнесешь его название.",answers:["Тишина"],success:"Молодец.",interaction:"letter",type:"explore",exploreText:"В письмах есть одна фраза. Найди это слово в тексте и запомни его."},
  {title:"Глава 11 — То, что нельзя потрогать",question:"В праздничной части сайта есть карточка, которая хранит особенную деталь. Найди её скрытое послание. Это не вещь и не имя, а то, что можно вложить в подарок, даже если его нельзя упаковать.",answers:["забота"],success:"КРАСАВА ДЕРЖИ ПОДАРОК.",interaction:"birthday",type:"explore",exploreText:"В праздничном тексте спрятано слово, которое нельзя положить в коробку, но можно вложить в подарок. Найди его."},
  {title:"Глава 12 — Последовательность",question:"Последнее испытание — небольшая закономерность. Продолжи ряд: 40, 8, 15,  ... Какое число должно идти следующим?",answers:["3","три"],success:"Умничка!",type:"choice",options:["10","1","15","0","11:11","18","13","3","2"]}
@@ -184,7 +185,7 @@ SITE.puzzles.push(
 
 // Перемешивание вариантов не меняет правильные ответы и механику этапа.
 const shuffleOptions=list=>{const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-progress=Math.min(progress,SITE.puzzles.length);
+progress=Math.min(Math.floor(progress),SITE.puzzles.length);
 safeStorage.setItem(STORE,String(progress));
 function taskButton(label,value,extra=""){
  return `<button type="button" class="lock-task-option ${extra}" data-task-answer="${String(value).replaceAll('"','&quot;')}">${label}</button>`;
@@ -204,12 +205,6 @@ function renderPuzzle(){
  else if(p.type==="choice"){
    const opts=shuffleOptions(p.options||p.answers);
    steps.innerHTML=`<div class="lock-mechanic-label">ВЫБЕРИ ПРАВИЛЬНЫЙ ВАРИАНТ</div><div class="lock-task-options">${opts.map(v=>taskButton(v,v)).join("")}</div>`;
- }else if(p.type==="symbol"){
-   const opts=shuffleOptions(p.symbols||[]);
-   steps.innerHTML=`<div class="lock-mechanic-label">ВЫБЕРИ ПОДХОДЯЩИЙ СИМВОЛ</div><div class="lock-symbol-grid">${opts.map(v=>`<button type="button" class="lock-symbol-card" data-task-answer="${v.value}"><span>${v.icon}</span><small>${v.label}</small></button>`).join("")}</div>`;
- }else if(p.type==="cards"){
-   const opts=shuffleOptions(p.cards||[]);
-   steps.innerHTML=`<div class="lock-mechanic-label">ВЫБЕРИ ФОРМАТ СООБЩЕНИЯ</div><div class="lock-format-grid">${opts.map(v=>`<button type="button" class="lock-format-card" data-task-answer="${v.value}"><span>${v.icon}</span><strong>${v.label}</strong></button>`).join("")}</div>`;
  }else if(p.type==="tiles" || p.type==="syllables"){
    const tiles=shuffleOptions(p.tiles);
    steps.innerHTML=`<div class="lock-mechanic-label">${p.type==="tiles"?"СОБЕРИ СЛОВО ИЗ БУКВ":"СОБЕРИ СЛОВО ИЗ ЧАСТЕЙ"}</div><div class="lock-tile-tray">${tiles.map((v,i)=>`<button type="button" class="lock-tile" data-tile="${v}" data-tile-id="${i}">${v}</button>`).join("")}</div><div class="lock-tile-result" id="tileResult">Твой ответ: <strong></strong></div><div class="lock-task-actions"><button type="button" class="lock-task-option" id="undoTile">← Отменить</button><button type="button" class="lock-task-option" id="checkTiles">Проверить</button></div>`;
@@ -254,21 +249,46 @@ $("#puzzleSteps").addEventListener("click",e=>{
  }
 });
 const FINAL_UNLOCK_KEY="for-rita-final-unlocked-v7";
+const WRONG_PLACE_CODE="+ЩП6зЛМКЗщьзшТяУн";
+const codeHintModal=$("#codeHintModal");
+
+function openCodeHint(){
+  if(!codeHintModal)return;
+  codeHintModal.classList.remove("hidden");
+  $("#closeCodeHint")?.focus();
+}
+function closeCodeHint(){
+  codeHintModal?.classList.add("hidden");
+  $("#finalCodeInput")?.focus();
+}
 $("#finalCodeForm")?.addEventListener("submit",e=>{
- e.preventDefault();
- const expected=norm(SITE.finalCode||"");
- const entered=norm($("#finalCodeInput").value);
- if(!expected || expected.includes("ЗАМЕНИТЬ")){
-   $("#finalCodeFeedback").textContent="Сначала впиши свой секретный код в настройку SITE.finalCode в script.js.";
-   return;
- }
- if(entered===expected){
-   safeStorage.setItem(FINAL_UNLOCK_KEY,"yes");
-   $("#finalCodeFeedback").textContent="КОД ПРИНЯТ. ПОСЛЕДНЯЯ ДВЕРЬ ОТКРЫТА ✦";
-   setTimeout(()=>location.href="confession.html",650);
- }else{
-   $("#finalCodeFeedback").textContent="Код не подошёл. Попроси Михаила повторить его.";
- }
+  e.preventDefault();
+  const expected=norm(SITE.finalCode||"");
+  const entered=norm($("#finalCodeInput").value);
+
+  if(!expected || expected.includes("ЗАМЕНИТЬ")){
+    $("#finalCodeFeedback").textContent="Сначала укажи свой секретный код в настройке SITE.finalCode в script.js.";
+    return;
+  }
+  if(entered===expected){
+    safeStorage.setItem(FINAL_UNLOCK_KEY,"yes");
+    $("#finalCodeFeedback").textContent="КОД ПРИНЯТ. ПОСЛЕДНЯЯ ДВЕРЬ ОТКРЫТА ✦";
+    setTimeout(()=>location.href="confession.html",650);
+  }else if(entered===norm(WRONG_PLACE_CODE)){
+    $("#finalCodeFeedback").textContent="";
+    openCodeHint();
+  }else{
+    $("#finalCodeFeedback").textContent="Код неверный.";
+  }
+});
+
+$("#closeCodeHint")?.addEventListener("click",closeCodeHint);
+$("#confirmCodeHint")?.addEventListener("click",closeCodeHint);
+codeHintModal?.addEventListener("click",e=>{
+  if(e.target===codeHintModal)closeCodeHint();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && codeHintModal && !codeHintModal.classList.contains("hidden"))closeCodeHint();
 });
 
 function unlockArchive(){
@@ -276,12 +296,6 @@ function unlockArchive(){
  block.classList.remove("hidden");$("#archiveNav").classList.remove("hidden");
 }
 renderPuzzle();
-$("#resetProgress")?.addEventListener("click",()=>{
- if(!confirm("Сбросить прохождение THE LOCK на этом устройстве?"))return;
- ["for-rita-progress-v6","for-rita-progress-v5","for-rita-progress-v4","for-rita-progress-v6-exploration","for-rita-challenge-v5","for-rita-final-key-v5","for-rita-final-unlocked-v5","for-rita-challenge-v6","for-rita-challenge-set-v2","for-rita-final-key-v6","for-rita-final-unlocked-v6","for-rita-final-unlocked-v7"].forEach(k=>safeStorage.removeItem(k));
- location.reload();
-});
-
 // Этапы исследования отмечаются только после действия пользователя.
 // Никаких всплывающих подсказок и автоматически появляющихся ответов.
 $("#randomButton").addEventListener("click",()=>{
@@ -338,21 +352,6 @@ $("#randomButton").addEventListener("click",()=>{
  $("#compliment").textContent=SITE.compliments[n];$("#randomCount").textContent=`A LITTLE REMINDER · ${String(usedCompliments.length).padStart(2,"0")}`;
 });
 
-function renderArchive(filter){
- const grid=$("#archiveGrid");
- const items=SITE.memories.filter(m=>filter==="all"||m.type===filter);
- grid.innerHTML=items.map(m=>{
-   let visual="";
-   if(m.type==="photo")visual=`<div class="memory-media"><img src="${m.src}" alt="${m.title}" onerror="this.parentElement.classList.add('media-missing');this.remove()"><span class="media-placeholder">ADD PHOTO<br><small>${m.src}</small></span></div>`;
-   if(m.type==="video")visual=`<div class="memory-media video-media"><video controls preload="metadata" src="${m.src}" onerror="this.parentElement.classList.add('media-missing')" onloadeddata="this.parentElement.classList.add('media-ready')"></video><span class="media-placeholder">ADD VIDEO<br><small>${m.src}</small></span></div>`;
-   if(m.type==="note")visual=`<div class="memory-note"><span>“</span><p>${m.text}</p></div>`;
-   return `<article class="memory-card" data-type="${m.type}">${visual}<div class="memory-card-copy"><div class="section-kicker">${m.date||""}</div><h3>${m.title}</h3>${m.description?`<p>${m.description}</p>`:""}</div></article>`;
- }).join("");
-}
-document.querySelectorAll(".archive-tab").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll(".archive-tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderArchive(b.dataset.filter);
-}));
-
 $("#menuToggle").addEventListener("click",()=>$("#nav").classList.toggle("open"));
 document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",()=>{$("#nav").classList.remove("open");document.querySelectorAll(".nav-link").forEach(x=>x.classList.remove("active"));a.classList.add("active");}));
 
@@ -360,10 +359,10 @@ document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",()=
 const audio=$("#audioPlayer");
 // Запуск музыки на комфортной громкости 30%; если браузер блокирует autoplay,
 // повторяем попытку после первого взаимодействия пользователя со страницей.
-audio.volume=0.1;
+audio.volume=0.3;
 const startSiteMusic=()=>{
  if(!audio.paused)return;
- audio.volume=0.1;
+ audio.volume=0.3;
  audio.play().then(()=>{$("#playTrack").textContent="Ⅱ";$("#trackStatus").textContent="Сейчас играет · громкость 30%";}).catch(()=>{});
 };
 audio.play().then(()=>{$("#playTrack").textContent="Ⅱ";$("#trackStatus").textContent="Сейчас играет · громкость 30%";}).catch(()=>{
